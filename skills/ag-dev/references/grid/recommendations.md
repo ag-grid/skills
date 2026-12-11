@@ -13,7 +13,8 @@ Where docs pages are provided below they are a slug, load the page from `https:/
 
 ### Major version transitions
 
-- From version 33, Theming API (`import { themeQuartz } from "ag-grid-community"`) is the standard way of styling a grid. Avoid using Legacy Themes (Linking `ag-grid.css`) unless maintaining an application that was created before v33.
+- From version 33, Theming API (`import { themeQuartz } from "ag-grid-community"`) is the standard way of styling a grid. Legacy Themes (CSS files from `ag-grid-community/styles` or `@ag-grid-community/styles`, or the `theme: "legacy"` grid option) are deprecated. CSS files from `ag-grid-community/css`, used with `staticCssTheme()`, are part of the Theming API, not Legacy Themes.
+  - To migrate an application from Legacy Themes to the Theming API, follow the `theming-migration` docs page. For this page only, read the current version at `https://www.ag-grid.com/{framework}-data-grid/theming-migration/`, not the archived version for the version in use: it is the most complete guide for every version from v33.
 - From version 33, module objects are imported from `ag-grid-community` or `ag-grid-enterprise` and registered with e.g. `ModuleRegistry.registerModules([AllCommunityModule])`.
   - When prototyping, register `AllCommunityModule` and `AllEnterpriseModule` to get all features, and leave a TODO comment above suggesting that these should be replaced with more fine grained modules later.
   - Org scoped feature packages (@ag-grid-community/*) stopped being updated after 32.x

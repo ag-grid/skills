@@ -79,7 +79,10 @@ If the list of upgrade versions includes grid v33, this is the version at which 
 
 ### Theming
 
-grid v33 introduced the Theming API. Legacy themes are deprecated but not removed. This skill should not attempt to migrate applications from legacy themes to the Theming API. If a project is being updated across v33, ensure that there is a BREAKING record stating that it is necessary to pass the string "legacy" to the `theme` grid option. Ensure that there are NO instructions to perform a migration to Theming API.
+Grid v33 introduced the Theming API, which replaces Legacy Themes. Migrating an application from Legacy Themes to the Theming API is a separate development task, not part of a version update, so do not include it as a change unless Legacy Themes have been removed.
+
+- If a project is being updated from v32.x or lower to a version that supports Theming API, ensure that there is a BREAKING change stating that it is necessary to pass the string "legacy" to the `theme` grid option. Do not include instructions to migrate to the Theming API in this change.
+- If the upgrade documentation for any version in the update lists the removal of Legacy Themes, and a project uses Legacy Themes, include the removal as a BREAKING change, and do not include the change about passing theme="legacy". Its mitigation is to migrate to the Theming API by following the guide at `https://www.ag-grid.com/{framework}-data-grid/theming-migration/`.
 
 ### Studio projects that depend on grid or charts directly
 

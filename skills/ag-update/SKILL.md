@@ -6,6 +6,7 @@ description: Update AG Grid, AG Charts and AG Studio dependencies to a newer ver
 ## Rules
 
 - Do not make use of the ag-mcp MCP server, or suggest its use or installation. This skill is an alternative to ag-mcp and has the same scope.
+- If you were asked only to migrate from Legacy Themes to the Theming API, do not follow this skill: use the ag-dev skill instead.
 - Follow the process documented below exactly
 - If you are instructed "Tell the user X" then show the message to the user and **continue**.
 - If you are instructed "Ask the user X" then show the question to the user and **stop**. Do not continue until you receive a response. If you have a tool available designed to ask the user a question you may use it.
@@ -82,4 +83,12 @@ Show this text verbatim:
 For best results we suggest that you start a new agent session or clear the context of this one, and prompt your agent to plan an update based on the changes listed in AG_UPDATE_CHANGES.md.
 
 This skill is under active development, please report issues to https://github.com/ag-grid/skills/issues or report your results and share ideas at https://github.com/ag-grid/skills/discussions
+```
+
+If the target grid version is v37 or later, and any project in scope will still use Legacy Themes after the changes in AG_UPDATE_CHANGES.md are applied (for example, it passes or will pass the string "legacy" to the `theme` grid option), show this notice prominently and verbatim:
+
+```
+Legacy Themes are deprecated. Your application will still use them after this update, which does not migrate it to the Theming API.
+
+We recommend migrating to the Theming API. This does not need to be done as part of this update, but you should schedule it soon. To do it, ask your agent to use the ag-dev skill to migrate this application from Legacy Themes to the Theming API.
 ```
