@@ -40,7 +40,9 @@ The solution to both of these is to consult the documentation. When deciding how
 
 To find the correct docs URL for the version in use, load `references/{product}/documentation-index.md` and follow the instructions in that file.
 
-Locate the feature you are working with in the docs and read enough of the documentation to cover all related information. Check for relevant information both on the docs page you have found, and follow links to related docs pages. When working at the intersection of two features eg aggregation of grouped data, approach the docs from both ends - aggregation pages and grouping pages - to ensure you find any documented edge cases. Check the documentation index for appropriate sibling pages.
+Locate the features you are working with in the documentation index and select enough pages to cover all related information. Include features already configured in the code you are changing, not just the feature you are adding. When working at the intersection of two features eg aggregation of grouped data, approach the docs from both ends - aggregation pages and grouping pages - to ensure you find any documented edge cases. Check the documentation index for appropriate sibling pages.
+
+Relevant facts are often scattered across many pages, and most of each page is irrelevant to your task. If you can start a subagent on a cheaper model, delegate the reading to it: give it the docs URLs you selected and criteria for what to extract - what you are building, the APIs you plan to use, and the existing configuration they must work alongside - and ask it to return every relevant fact (APIs, prerequisites such as modules, edge cases, side effects and interactions) quoted verbatim with its source URL. Reading this way is cheap, so select pages generously. Read a page yourself where a fact is decisive or unclear.
 
 ## Load product-specific recommendations
 
