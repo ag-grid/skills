@@ -4,13 +4,8 @@ Where docs pages are provided below they are a slug, load the page from `https:/
 
 ## Common mistakes
 
-- The grid's container div needs an explicit height. Under the default `domLayout:'normal'` the grid fills the parent div. If this div has no intrinsic height, the grid will have zero height. Load the `grid-size` documentation page for the appropriate framework and version for more details.
 - Always supply `getRowId` when data will be updated. It must be a **pure** function returning a **unique, stable string** per row. Docs: `row-ids`
 - By default change detection compares object/array **references**, mutating data in place will not trigger an update. Many small updates can be batched for performance using transactions. When writing code that provides and updates data use the documentation index to find the "Updating Data" pages.
-- `colDef.field` supports a dot notation nested path: `field:'address.city'` reads `data.address.city`. If a key literally contains a dot use a `valueGetter` (`p => p.data['S.No']`). Docs: `value-getters`
-- Column filters are selected by **registered component name**, not free-form strings: `filter:true` (default text), `filter:'agNumberColumnFilter'`, `filter:'agDateColumnFilter'` etc. Docs: `filtering`
-- Pick the right row model for a project. Client Side Row Model: data loaded up front and stored in browser memory. Server Side Row Model (SSRM): loads data on demand from a server. Infinite Row Model and Viewport Row Model: much less common as SSRM is the default for server-side data, consult docs before using.
-- The grid defines its own set of events, in past tense. For example, `onCellClicked`, not the DOM-style `onClick`.
 - **A feature that does nothing is usually an unregistered module, not a wrong API.** A colDef property or grid option whose module isn't registered becomes *inert* — the grid ignores it, so the column renders as an ordinary empty column and the feature simply doesn't appear. The grid does report this: it logs `AG Grid: error #200 …` naming the property and the module it needs. So when a feature you configured produces nothing:
   1. **Read the console before you change the code.** Attach console capture *before* the page loads — an unregistered-module error is emitted during grid initialisation, and a listener attached afterwards will miss it and leave you concluding, wrongly, that the API is unsupported.
   2. **Then check `package.json`.** If `ag-grid-enterprise` is already a dependency, the feature is available to you and only needs registering: register the module (`AllEnterpriseModule` when prototyping) and **re-test the original approach** before abandoning it. Reaching for a lesser API at this point is the most common way a correct implementation gets thrown away.
@@ -18,7 +13,8 @@ Where docs pages are provided below they are a slug, load the page from `https:/
 
 ### Major version transitions
 
-- From version 33, Theming API (`import { themeQuartz } from "ag-grid-community"`) is the standard way of styling a grid. Avoid using Legacy Themes (Linking `ag-grid.css`) unless maintaining an application that was created before v33.
+- From version 33, Theming API (`import { themeQuartz } from "ag-grid-community"`) is the standard way of styling a grid. Legacy Themes (CSS files from `ag-grid-community/styles` or `@ag-grid-community/styles`, or the `theme: "legacy"` grid option) are deprecated. CSS files from `ag-grid-community/css`, used with `staticCssTheme()`, are part of the Theming API, not Legacy Themes.
+  - To migrate an application from Legacy Themes to the Theming API, follow the `theming-migration` docs page. For this page only, read the current version at `https://www.ag-grid.com/{framework}-data-grid/theming-migration/`, not the archived version for the version in use: it is the most complete guide for every version from v33.
 - From version 33, module objects are imported from `ag-grid-community` or `ag-grid-enterprise` and registered with e.g. `ModuleRegistry.registerModules([AllCommunityModule])`.
   - When prototyping, register `AllCommunityModule` and `AllEnterpriseModule` to get all features, and leave a TODO comment above suggesting that these should be replaced with more fine grained modules later.
   - Org scoped feature packages (@ag-grid-community/*) stopped being updated after 32.x
@@ -26,13 +22,13 @@ Where docs pages are provided below they are a slug, load the page from `https:/
 
 ## Enable development mode debugging and pay attention to console messages
 
-AG products log error information to the console when configured to do so. Enabling these validations _significantly_ improves AI agent development experience allowing the agent to diagnose and fix issues.
+AG products detect incorrect use of the API and log information to the console when configured to do so. You MUST ensure that these validations are enabled before verifying your work, and you MUST check for console messages on app startup and after using the grid API.
 
-**Do this first, before writing feature code — not after something goes wrong.** Grid errors are logged either way, but without validations they arrive minified: a bare `error #<n>` and a documentation link, which is easy to scroll past or dismiss as noise. With validations on, the same error reads as a sentence naming the property and the fix. That difference decides whether you diagnose a misconfiguration or wrongly conclude the API is unsupported and rewrite working code.
+- Always check to see if validations are enabled before verifying your work
+- If they are not enabled, consider adding them permanently to the codebase (we recommend them for every app; using the pattern below, there is no production bundle size cost)
+- If for some reason it is not appropriate to add validations to the codebase permanently, add them temporarily while you verify
 
-Enable development time validations for higher quality messages without inflating production bundle size.
-
-1. Conditionally bundle validation code
+Conditionally bundle validation code:
 
 ```ts
 import { enableDevValidations } from 'ag-grid-community'; // for v36
@@ -46,17 +42,25 @@ if (process.env.NODE_ENV !== "production") {
 
 Docs: `dev-validation`
 
-2. Where practical, include a real browser in the verification loop, e.g. using Chrome MCP or Playwright, and look out for console messages.
+Verify in a real browser e.g. Playwright. Attach console capture before the page loads: many messages are logged while the grid initialises, and a listener attached afterwards misses them. Treat every AG Grid error **and warning** as a defect: fix it, or tell the user why it can't be fixed.
 
-## Angular
+## Testing
 
-- Angular `@Output` events drop the `on` prefix: bind `(cellClicked)`, `(gridReady)`, `(selectionChanged)` — not `(onCellClicked)`/`(onGridReady)`.
+When working on tests that involve the grid, read the docs pages `testing`, and for Angular also `testing-async`. Enable dev validations in the test environment too, and make tests fail on AG Grid console errors and warnings.
+
+Note in particular:
+
+- Call `setupAgTestIds()` and query with `agTestIdFor` to find elements.
+- Bear in mind that many parts of the grid are async, including applying test ids to elements, so always poll for elements until they appear rather than assuming that they will immediately be visible.
+- Because of virtualisation, rows and columns outside the viewport are not in the DOM.
+- The grid will operate in simulated DOM environments like jsdom and Happy DOM, but because there is no layout engine, all elements will appear zero size. Use a real browser if this matters.
 
 ## React
 
 Stabilise every non-primitive prop by reference; a new reference each render forces a grid update.
 
 - `rowData`/`columnDefs` via `useState` or `useMemo` — a fresh array resets column state and row selection.
+- The `columnDefs` grid option does NOT behave like a normal react prop. The grid manages its own column state. Changing `columnDefs` resets all column state, e.g. column widths. To selectively change a single part of column state, use the imperative column state API. See `column-updating-definitions` and `column-state`.
 - Object props (`defaultColDef`, `sideBar`, `statusBar`) via `useState`/`useMemo`; function grid options (e.g. `isRowSelectable`) via `useCallback` with correct deps.
 - Event handler props (`onCellClicked` etc.) need no `useCallback` (they don't trigger grid updates).
 - Pass custom cell components by reference (optionally `memo()`), not by registered string name.

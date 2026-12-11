@@ -53,7 +53,6 @@ The website has bot protection. To avoid it: always use your built-in web fetch 
 - `background-regions`
 - `colour-scale`
 - `error-bars`
-- `accessibility`
 - `localisation`
 - `series-highlighting`
 - `tooltips`
@@ -68,19 +67,27 @@ The website has bot protection. To avoid it: always use your built-in web fetch 
 - `scrollbar`
 - Synchronization `sync`
 - `zoom`
+- Overview `accessibility`
+- `accessibility-keyboard-navigation`
+- Accessibility `opal-theme`
+- `accessibility-screen-readers`
+- `accessibility-conformance-report-vpat`
 - `background`
+- Borders & Padding `fills-borders`
 - `colours`
-- `fills-borders`
+- `fills-strokes`
 - `layout`
 - `overlays`
 - RTL Text & Layout `rtl`
 - `text`
+- Text Fitting & Collisions `text-fitting`
 - `themes`
 - `background-image`
 - Overview `financial-charts`
 - `financial-charts-configuration`
 - `financial-charts-toolbar`
 - Financial Charts `range-buttons`
+- `financial-charts-volume-profile`
 - Overview `maps`
 - Geographic Areas `map-shapes`
 - Maps: Routes and Connections `map-lines`
@@ -98,6 +105,7 @@ The website has bot protection. To avoid it: always use your built-in web fetch 
 - `combination-series`
 - `box-plot-series`
 - `candlestick-series`
+- `hlc-series`
 - `ohlc-series`
 - `heatmap-series`
 - `histogram-series`

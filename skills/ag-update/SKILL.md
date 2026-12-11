@@ -5,7 +5,8 @@ description: Update AG Grid, AG Charts and AG Studio dependencies to a newer ver
 
 ## Rules
 
-- Do not make use of the codemod or MCP server, or suggest their use or installation. They are not relevant to the task you are now completing
+- Do not make use of the ag-mcp MCP server, or suggest its use or installation. This skill is an alternative to ag-mcp and has the same scope.
+- If you were asked only to migrate from Legacy Themes to the Theming API, do not follow this skill: use the ag-dev skill instead.
 - Follow the process documented below exactly
 - If you are instructed "Tell the user X" then show the message to the user and **continue**.
 - If you are instructed "Ask the user X" then show the question to the user and **stop**. Do not continue until you receive a response. If you have a tool available designed to ask the user a question you may use it.
@@ -44,6 +45,16 @@ This section populates the AG_UPDATE_SCOPE.md file
 
 The earliest supported major version to migrate _from_ is 25 for grid, 8 for charts and 1 for studio. If the application uses earlier versions, **stop** the skill execution and tell the user why (it is because this skill only has change information going back to these versions).
 
+## Apply the AG Grid codemod
+
+This section runs the AG Grid codemod, which automatically applies many of the changes for a grid update. It runs before the changes are determined, so that the changes it makes are not listed.
+
+1. For each project in AG_UPDATE_SCOPE.md with grid dependencies, in the project's directory, run `npx @ag-grid-devtools/cli@latest migrate --from={current grid version} --to={target grid version} --list-changed-files`. This lists the files that the codemod would change without changing them.
+2. If no project has files listed, continue to the next section silently.
+3. Otherwise, explain to the user that some changes can be made automatically using the codemod. Ask the user for permission to run it now, listing the folders that you propose to run it on.
+4. If the user agrees, run the same command in each of those projects without `--list-changed-files`.
+5. If the command fails, read its output: the codemod explains what went wrong and what can be done about it, which may include passing additional options. Decide whether you can resolve the failure yourself, or whether it needs the user's decision (for example, uncommitted changes in their repository). If it needs the user's decision, tell them what happened and stop.
+
 ## Determine the full set of changes
 
 This stage populates the AG_UPDATE_CHANGES.md file
@@ -72,4 +83,12 @@ Show this text verbatim:
 For best results we suggest that you start a new agent session or clear the context of this one, and prompt your agent to plan an update based on the changes listed in AG_UPDATE_CHANGES.md.
 
 This skill is under active development, please report issues to https://github.com/ag-grid/skills/issues or report your results and share ideas at https://github.com/ag-grid/skills/discussions
+```
+
+If the target grid version is v37 or later, and any project in scope will still use Legacy Themes after the changes in AG_UPDATE_CHANGES.md are applied (for example, it passes or will pass the string "legacy" to the `theme` grid option), show this notice prominently and verbatim:
+
+```
+Legacy Themes are deprecated. Your application will still use them after this update, which does not migrate it to the Theming API.
+
+We recommend migrating to the Theming API. This does not need to be done as part of this update, but you should schedule it soon. To do it, ask your agent to use the ag-dev skill to migrate this application from Legacy Themes to the Theming API.
 ```
