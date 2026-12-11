@@ -32,11 +32,13 @@ Where docs pages are provided below they are a slug, load the page from `https:/
 
 ## Enable development mode debugging and pay attention to console messages
 
-AG products log error information to the console when configured to do so. Enabling these validations _significantly_ improves AI agent development experience allowing the agent to diagnose and fix issues.
+AG products detect incorrect use of the API and log information to the console. AG Charts logs validation issues by default, but it then applies a fallback and keeps rendering, so a misconfigured option often just looks like a feature that does nothing. Configuring validation issues to throw turns each one into a failure that can't be missed. You MUST ensure that these validations are enabled before verifying your work, and you MUST check for console messages on app startup and after creating or updating a chart.
 
-**Do this first, before writing feature code — not after something goes wrong.** AG Charts logs validation issues to the console by default, but it then applies a fallback and keeps rendering, so a misconfigured option often just looks like a feature that does nothing. A console message is easy to scroll past or dismiss as noise, which leads to wrongly concluding the API is unsupported and rewriting working code. Making validation issues throw turns each one into a failure that can't be missed.
+- Always check to see if validations are enabled before verifying your work
+- If they are not enabled, consider adding them permanently to the codebase (we recommend them for every app; using the pattern below, they are off in production)
+- If for some reason it is not appropriate to add validations to the codebase permanently, add them temporarily while you verify
 
-1. Enable development time validations
+Conditionally enable validations:
 
 ```ts
 const options: AgChartOptions = {
@@ -50,11 +52,10 @@ const options: AgChartOptions = {
 
 `throwOn` errors are thrown asynchronously, after the chart has reported the issue and applied its fallback. They cannot be caught around `AgCharts.create()` or `update()`; they surface as uncaught errors in the console, `window.onerror` and test runners. Never enable `throwOn` in production. Docs: `dev-validation`
 
-2. Where practical, include a real browser in the verification loop, e.g. using Chrome MCP or Playwright, and look out for console messages.
+Verify in a real browser e.g. Playwright. Attach console capture before the page loads: many messages are logged while the chart initialises, and a listener attached afterwards misses them. Treat every AG Charts error **and warning** as a defect: fix it, or tell the user why it can't be fixed.
 
 ## React
 
 The component (`AgCharts` from `ag-charts-react`) takes a single object prop, `options`.
 
 - Hold `options` in `useState` (or `useMemo`); a freshly-constructed object each render forces a full chart update. Update by replacing the object (e.g. `setChartOptions`), not by mutating it in place.
-- When changing some keys within options, use the immutable update pattern popularised by Redux: preserve reference equality for keys that haven't changed.

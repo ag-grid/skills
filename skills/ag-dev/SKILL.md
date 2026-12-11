@@ -1,6 +1,6 @@
 ---
 name: ag-dev
-description: Use BEFORE writing or changing any code that touches AG Grid, AG Charts or AG Studio - including adding or configuring columns, themes, styling, cell rendering, data or any grid/chart feature, and when planning such work. Grounds the code in the APIs that exist in the version in use, instead of recalled ones.
+description: Use BEFORE writing or changing any code that touches AG Grid, AG Charts or AG Studio - including adding or configuring columns, themes, styling, cell rendering, data or any grid/chart feature, fixing bugs or debugging behaviour in an app that uses them (even when the request does not mention the grid or chart by name), and when planning such work. Grounds the code in the APIs that exist in the version in use, instead of recalled ones.
 ---
 
 ## Be aware of the AG products in use, and their versions and wrapper framework
@@ -21,33 +21,31 @@ Framework is `react`, `vue`, `angular` if using those frameworks, `javascript` f
 
 This skill ships with a sibling skill, "ag-update". Delegate to it when asked to update grid, charts or studio packages.
 
-## Don't guess
-
-Whenever writing code, you must have a clear source for the APIs you use, whether that's following existing patterns, instructions from the user or consulting our docs. If you're unsure, do research to ground your actions.
-
 ## Prefer the purpose-built feature over a general-purpose primitive
 
-Where the product ships a dedicated feature for what you are building, use it — not a `valueGetter`, a custom cell renderer, hand-rolled state or your own event wiring that produces the same visible result. Sorting, filtering, aggregation, export and the UI all understand the built-in feature; a primitive is opaque application code that has to re-implement that behaviour and keep it in step by hand.
+Where the product ships a dedicated feature for what you are building, use it. Projects use AG Grid specifically because it ships many features that are extensively tested to work well in any combination. Prefer built-in features to writing custom code that produces the same visible result. For example, prefer AG Grid's built-in Excel and CSV export to a hand-rolled solution, to ensure that it works as expected with sorting, filtering, localisation etc.
 
-"The primitive renders the right value" is not a reason to reject the built-in feature. Neither is the feature being unfamiliar to you: your training data lags the current version, so unfamiliar is not evidence of unsupported.
+"The primitive renders the right value" is not a reason to reject the built-in feature. Neither is the feature being unfamiliar to you: your training data lags the current version, when deciding how to use a built-in feature consult the appropriate docs for your version.
 
 **Check before you implement, not after.** Before building a requested capability out of a primitive, scan `references/{product}/documentation-index.md` for a slug describing that capability and read the page if one plausibly matches. For Enterprise features, follow the module-registration guidance in the product recommendations.
 
-## By default consult the docs
+## Consult the docs
 
 When writing code you will encounter two problems:
 
-1. Your training data contains many deprecated and removed APIs and package names and may not have newer APIs.
+1. Your training data contains many deprecated and removed APIs and package names and does not have newer APIs.
 2. APIs have non-obvious edge cases and interactions with other features.
 
-The solution to both of these is to consult the documentation.
+The solution to both of these is to consult the documentation. When deciding how to use the API, always check the appropriate docs pages. These will document any edge cases, prerequisites and side effects of using an API. Review these carefully and take them into account.
 
-If it is clear exactly what API to use, eg you are following a detailed plan that names specific APIs, or there are other examples in the codebase to copy, you may write code directly.
+To find the correct docs URL for the version in use, load `references/{product}/documentation-index.md` and follow the instructions in that file.
 
-Otherwise if there is uncertainty, check the docs. To find the correct docs URL for the version in use, load `references/{product}/documentation-index.md` and follow the instructions in that file.
-
-Locate the feature you are working with in the docs and read surrounding paragraphs to get information on edge cases and interactions.
+Locate the feature you are working with in the docs and read enough of the documentation to cover all related information. Check for relevant information both on the docs page you have found, and follow links to related docs pages. When working at the intersection of two features eg aggregation of grouped data, approach the docs from both ends - aggregation pages and grouping pages - to ensure you find any documented edge cases. Check the documentation index for appropriate sibling pages.
 
 ## Load product-specific recommendations
 
 `references/{product}/recommendations.md` contains specific advice for each product including known LLM failure modes and key APIs that have changed between versions. Load it and take it into account when developing.
+
+### Review after building
+
+The recommendations.md files contain many specific rules. Even frontier models sometimes fail to follow all of them. When you finish writing code, explicitly review the code against the recommendations to ensure compliance.

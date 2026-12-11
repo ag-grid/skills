@@ -24,7 +24,9 @@ AG Studio is a new product and very underrepresented in your training data, so t
 
 ## Pay attention to console messages
 
-AG Studio logs validation errors and warnings to the console. Where practical, include a real browser in the verification loop (e.g. Chrome MCP or Playwright) and watch for console messages — a configuration issue causing an actual bug will often be described in detail by the console error messenger.
+AG Studio detects incorrect use of the API and logs errors and warnings to the console; a configuration issue causing an actual bug will often be described there in detail. You MUST check for console messages on app startup and after using the Studio API.
+
+Verify in a real browser e.g. Playwright. Attach console capture before the page loads: many messages are logged while Studio initialises, and a listener attached afterwards misses them. Treat every AG Studio error **and warning** as a defect: fix it, or tell the user why it can't be fixed.
 
 ## Angular
 
