@@ -43,6 +43,17 @@ Docs: `dev-validation`
 
 Verify in a real browser e.g. Playwright. Attach console capture before the page loads: many messages are logged while the grid initialises, and a listener attached afterwards misses them. Treat every AG Grid error **and warning** as a defect: fix it, or tell the user why it can't be fixed.
 
+## Testing
+
+When working on tests that involve the grid, read the docs pages `testing`, and for Angular also `testing-async`. Enable dev validations in the test environment too, and make tests fail on AG Grid console errors and warnings.
+
+Note in particular:
+
+- Call `setupAgTestIds()` and query with `agTestIdFor` to find elements.
+- Bear in mind that many parts of the grid are async, including applying test ids to elements, so always poll for elements until they appear rather than assuming that they will immediately be visible.
+- Because of virtualisation, rows and columns outside the viewport are not in the DOM.
+- The grid will operate in simulated DOM environments like jsdom and Happy DOM, but because there is no layout engine, all elements will appear zero size. Use a real browser if this matters.
+
 ## React
 
 Stabilise every non-primitive prop by reference; a new reference each render forces a grid update.

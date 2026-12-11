@@ -42,11 +42,15 @@ To find the correct docs URL for the version in use, load `references/{product}/
 
 Locate the features you are working with in the documentation index and select enough pages to cover all related information. Include features already configured in the code you are changing, not just the feature you are adding. When working at the intersection of two features eg aggregation of grouped data, approach the docs from both ends - aggregation pages and grouping pages - to ensure you find any documented edge cases. Check the documentation index for appropriate sibling pages.
 
-Relevant facts are often scattered across many pages, and most of each page is irrelevant to your task. If you can start a subagent on a cheaper model, delegate the reading to it: give it the docs URLs you selected and criteria for what to extract - what you are building, the APIs you plan to use, and the existing configuration they must work alongside - and ask it to return every relevant fact (APIs, prerequisites such as modules, edge cases, side effects and interactions) quoted verbatim with its source URL. Reading this way is cheap, so select pages generously. Read a page yourself where a fact is decisive or unclear.
+Relevant facts are often scattered across many pages, and most of each page is irrelevant to your task. If you can start a subagent on a cheaper model, delegate the reading to it: give it the docs URLs you selected and criteria for what to extract, and ask it to extract *verbatim segments* not summaries - use wide criteria that do not require judgement. The goal is to exclude the definitely irrelevant 80%, not perfect accuracy; if in doubt the subagent should include sections, and it is acceptable to include whole pages if it is all relevant. Reading this way is cheap, so select pages generously.
 
 ## Load product-specific recommendations
 
 `references/{product}/recommendations.md` contains specific advice for each product including known LLM failure modes and key APIs that have changed between versions. Load it and take it into account when developing.
+
+### Testing advice
+
+When writing tests, follow the advice in the product-specific recommendations document.
 
 ### Review after building
 

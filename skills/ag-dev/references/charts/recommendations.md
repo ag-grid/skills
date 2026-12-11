@@ -54,6 +54,10 @@ const options: AgChartOptions = {
 
 Verify in a real browser e.g. Playwright. Attach console capture before the page loads: many messages are logged while the chart initialises, and a listener attached afterwards misses them. Treat every AG Charts error **and warning** as a defect: fix it, or tell the user why it can't be fixed.
 
+## Testing
+
+Enable `validations.throwOn` in the test environment too.
+
 ## React
 
 The component (`AgCharts` from `ag-charts-react`) takes a single object prop, `options`.
