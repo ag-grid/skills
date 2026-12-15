@@ -15,3 +15,5 @@ Requires an authenticated `gh` (it reads nav.json from each product's latest tag
 ## Tests
 
 Skill-behaviour tests run through the harness in `tests/harness/` are intended to be run by developers as part of the development process. They take a very long time to run, so typically one would select a single test case to run at a time. Do not run these automatically after making changes.
+
+To try a case by hand instead, `node tests/harness/manual.ts tests/harness/cases/<case> [--launch]` sets up its workspace outside the repo with the skills symlinked in, and prints the prompt, the scripted answers and the assertions.
