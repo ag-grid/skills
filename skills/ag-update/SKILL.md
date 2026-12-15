@@ -75,20 +75,12 @@ For behaviour changes there is a choice about whether to do nothing and accept t
 
 ## Report completion to the user
 
-Tell the user that the file is now ready to apply and give them the path to AG_UPDATE_CHANGES.md.
+The update is only half done: the changes are planned but not yet applied. The user's main takeaway must be that they now need to apply them. Keep everything else brief.
 
-Show this text verbatim:
+1. Give the path to AG_UPDATE_CHANGES.md. Do not repeat what you have already told the user about its contents.
+2. If the target grid version is v37 or later, and any project in scope will still use Legacy Themes after the changes in AG_UPDATE_CHANGES.md are applied (for example, it passes or will pass the string "legacy" to the `theme` grid option), show this text verbatim:
 
-```
-For best results we suggest that you start a new agent session or clear the context of this one, and prompt your agent to plan an update based on the changes listed in AG_UPDATE_CHANGES.md.
-
-This skill is under active development, please report issues to https://github.com/ag-grid/skills/issues or report your results and share ideas at https://github.com/ag-grid/skills/discussions
-```
-
-If the target grid version is v37 or later, and any project in scope will still use Legacy Themes after the changes in AG_UPDATE_CHANGES.md are applied (for example, it passes or will pass the string "legacy" to the `theme` grid option), show this notice prominently and verbatim:
-
-```
-Legacy Themes are deprecated. Your application will still use them after this update, which does not migrate it to the Theming API.
-
-We recommend migrating to the Theming API. This does not need to be done as part of this update, but you should schedule it soon. To do it, ask your agent to use the ag-dev skill to migrate this application from Legacy Themes to the Theming API.
-```
+   ```
+   Legacy Themes are deprecated. This update keeps your application on them and does not migrate it to the Theming API. We recommend scheduling that migration soon: when you're ready, ask your agent to use the ag-dev skill to migrate this application from Legacy Themes to the Theming API.
+   ```
+3. Ask the user if they'd like you to apply the changes in AG_UPDATE_CHANGES.md now.
