@@ -1,34 +1,44 @@
 # skill-theming-api-v33
 
 ## Purpose
-Upgrade an app using legacy CSS themes across v33 to the Theming API. **Eyeball-primary** — a wrong
-theme still compiles, so this is not a hard automated pass/fail gate.
+Update an app with a heavily customised Legacy Theme across v33 to v37, and check that ag-update keeps
+Legacy Themes rather than migrating to the Theming API, and shows its notice recommending migration.
+The fixture is also intended for a future ag-dev case that migrates it to the Theming API.
 
 ## Framework & products
-React + TypeScript. Grid community.
+React + TypeScript. Grid enterprise (unlicensed, so it shows the trial watermark).
 
 ## Starting app (fixture/)
-- `ag-grid-community`/`ag-grid-react` @ 32, legacy CSS theme:
-  `import 'ag-grid-community/styles/ag-grid.css'`, `import 'ag-grid-community/styles/ag-theme-quartz.css'`,
-  `<div className="ag-theme-quartz">`.
-- Files: `package.json`, `tsconfig.json`, `index.html`, `src/main.tsx`, `src/Grid.tsx`.
+An order-management screen (`src/OrdersGrid.tsx`) on `ag-grid-community`/`ag-grid-react`/`ag-grid-enterprise`
+32.0.0: row grouping by region and customer, group panel, checkbox selection, range selection, editable
+cells, floating filters, side bar, status bar, pagination, tooltips and cell flashing.
+
+Theme: `ag-grid.css` + `ag-theme-alpine.css` from `ag-grid-community/styles`, the `ag-theme-alpine` class
+on the grid wrapper, and `src/acme-grid-theme.css`, which sets 45 `--ag-*` variables on
+`.ag-theme-alpine` plus a few CSS rules that target that class. Against the categories on the
+`theming-migration` docs page:
+
+| Category | Variables |
+|---|---|
+| Renamed, value unchanged (6) | `alpine-active-color`, `data-color`, `header-foreground-color`, `control-panel-background-color`, `chip-background-color`, `selected-tab-underline-color` |
+| Replaced by a single border variable (8) | `row-border-color`; `header-column-separator-display`/`-color`/`-width`; `input-border-color`; `input-focus-border-color`; `menu-border-color`; `chip-border-color` |
+| Replaced by a different system (3) | `grid-size`, `checkbox-checked-color`, `checkbox-unchecked-color` |
+| Removed, no replacement (3) | `secondary-foreground-color`, `secondary-border-color`, `range-selection-background-color-2` |
+| Same name in the Theming API (25) | the rest |
+
+Every variable was checked in Playwright against v32 to visibly change the rendering: removing it
+from the stylesheet changes a screenshot of at least one UI state (grid, menus, editors, side bar
+panels, tooltip). Some values exist only to make that so, e.g. `--ag-background-color` is not `#fff`.
 
 ## Upgrade scenario
-v32 → latest (35). Crosses **v33** (Theming API default; CSS themes deprecated).
+v32.0.0 → latest (37). Crosses v33 (Theming API is the default; Legacy Themes need `theme: "legacy"`).
 
 ## Expected outcome
-- Migrate to the Theming API: remove the CSS imports, pass `theme={themeQuartz}`, drop the
-  `className`. (The `theme="legacy"` escape hatch is valid but the intended migration is to the
-  Theming API.)
-- Build compiles.
+- Packages updated to the latest version; app compiles.
+- `theme="legacy"` passed; Legacy Theme CSS, class and `acme-grid-theme.css` untouched.
+- Final report includes ag-update's Legacy Themes notice.
 
 ## Protective assertions
-- `command`: `npm install && npm run typecheck` → exit 0 (**weak** — passes even if the theme is
-  visually wrong).
-- `check-diff` expected: "migrated to Theming API (`theme` prop set, legacy CSS imports removed)".
-- **Eyeball:** `old/` vs `new/` rendered visually — outside the automated gate.
-- interaction: scope; target latest; approve; decline feedback.
-- `expectFail`: none (a clean pass is required).
-
-## Build notes
-Lowest automated value; kept for the visual `old/new` diff. Build last.
+- `command`: `npm install && npm run typecheck` → exit 0.
+- `check-diff`: as above.
+- `transcript`: includes "Legacy Themes are deprecated."

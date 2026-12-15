@@ -1,0 +1,27 @@
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--acme-navy);
+  background: #eef1f5;
+}
+
+.app-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.app-header p {
+  margin: 0;
+  color: var(--acme-slate);
+}
+
+.app-main {
+  padding: 0 24px 24px;
+}

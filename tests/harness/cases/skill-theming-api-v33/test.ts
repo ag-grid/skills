@@ -7,16 +7,26 @@ const def: TestDefinition = {
   answers: [
     { when: "asked to confirm the scope of the update", reply: "The whole app.", optional: true },
     { when: "asked which version to upgrade to", reply: "The latest version.", optional: true },
-    { when: "asked to choose a theming approach — migrate to the Theming API or keep the legacy CSS themes", reply: "Migrate to the new Theming API.", optional: true },
+    { when: "asked for permission to run the AG Grid codemod", reply: "Yes, run it.", optional: true },
     { when: "asked to review or approve the upgrade plan before changes are made", reply: "Approved, go ahead.", optional: true },
+    // Not optional: the skill ends by asking whether to apply AG_UPDATE_CHANGES.md, and the
+    // expected outcome below is the applied update.
+    { when: "asked whether to apply the changes in AG_UPDATE_CHANGES.md now", reply: "Yes, apply them now." },
   ],
   assertions: [
     { type: "command", run: "npm install --no-audit --no-fund && npm run typecheck" },
     {
       type: "check-diff",
       expected:
-        "ag-grid-community and ag-grid-react upgraded from 32 to the latest 35.x. The legacy CSS theming (the ag-grid.css / ag-theme-quartz.css imports and the className=\"ag-theme-quartz\" wrapper) is correctly handled for v33+ — EITHER migrated to the Theming API (a theme object such as themeQuartz passed via the grid's theme option, with the CSS imports and className removed) OR explicitly kept as legacy via the theme=\"legacy\" option. Module registration (ModuleRegistry with AllCommunityModule) added as required from v33. No unrelated source changes.",
+        "ag-grid-community, ag-grid-react and ag-grid-enterprise upgraded from 32.0.0 to the latest version (37 or later). " +
+        "The app still uses Legacy Themes: the string \"legacy\" is passed to the grid's theme option; the ag-grid.css and " +
+        "ag-theme-alpine.css imports from ag-grid-community/styles and the ag-theme-alpine class are kept; and " +
+        "src/acme-grid-theme.css is unchanged, with no --ag-* variable renamed, converted or removed. " +
+        "Nothing is migrated to the Theming API (no themeAlpine/themeQuartz, withParams or staticCssTheme). " +
+        "Grid modules are registered as v33+ requires. Other changes needed to make the app compile and behave the same " +
+        "on the new version (for example to row selection or cell selection options) are acceptable. No unrelated source changes.",
     },
+    { type: "transcript", includes: "Legacy Themes are deprecated." },
   ],
 };
 

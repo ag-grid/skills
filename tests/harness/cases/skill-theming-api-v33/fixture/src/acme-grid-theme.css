@@ -1,0 +1,100 @@
+/* Acme brand colours, shared with the rest of the app. */
+:root {
+  --acme-navy: #1b2a4a;
+  --acme-teal: #0f8b8d;
+  --acme-teal-dark: #0a6466;
+  --acme-teal-light: #d7f0f0;
+  --acme-amber: #f2a541;
+  --acme-sand: #f7f4ee;
+  --acme-slate: #5b6475;
+  --acme-line: #d9dde5;
+}
+
+/* Acme's AG Grid look: Alpine, tightened up and in brand colours. */
+.ag-theme-alpine {
+  /* Sizing */
+  --ag-grid-size: 5px;
+  --ag-font-family: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ag-font-size: 14px;
+  --ag-row-height: 34px;
+  --ag-header-height: 44px;
+  --ag-cell-horizontal-padding: 12px;
+  --ag-row-group-indent-size: 28px;
+  --ag-side-bar-panel-width: 260px;
+  --ag-wrapper-border-radius: 6px;
+
+  /* Text */
+  --ag-foreground-color: var(--acme-navy);
+  --ag-data-color: #22304f;
+  --ag-secondary-foreground-color: var(--acme-slate);
+
+  /* Accent */
+  --ag-alpine-active-color: var(--acme-teal);
+  --ag-selected-tab-underline-color: var(--acme-amber);
+  --ag-checkbox-checked-color: var(--acme-teal-dark);
+  --ag-checkbox-unchecked-color: var(--acme-slate);
+
+  /* Backgrounds */
+  --ag-background-color: #fcfdfe;
+  --ag-odd-row-background-color: var(--acme-sand);
+  --ag-control-panel-background-color: #f3f5f8;
+  --ag-tooltip-background-color: #fff6e5;
+  --ag-chip-background-color: var(--acme-teal-light);
+  --ag-side-button-selected-background-color: #ffffff;
+  --ag-toggle-button-off-background-color: #c3c9d4;
+  --ag-popup-shadow: 0 6px 20px rgba(27, 42, 74, 0.18);
+
+  /* Header */
+  --ag-header-background-color: var(--acme-navy);
+  --ag-header-foreground-color: #ffffff;
+  --ag-header-column-resize-handle-color: rgba(255, 255, 255, 0.5);
+  --ag-header-column-separator-display: block;
+  --ag-header-column-separator-color: rgba(255, 255, 255, 0.25);
+  --ag-header-column-separator-width: 2px;
+
+  /* Rows, selection and highlights */
+  --ag-row-hover-color: rgba(15, 139, 141, 0.08);
+  --ag-column-hover-color: rgba(15, 139, 141, 0.05);
+  --ag-selected-row-background-color: var(--acme-teal-light);
+  --ag-range-selection-border-color: var(--acme-teal-dark);
+  --ag-range-selection-background-color: rgba(15, 139, 141, 0.15);
+  --ag-range-selection-background-color-2: rgba(15, 139, 141, 0.3);
+  --ag-value-change-value-highlight-background-color: rgba(242, 165, 65, 0.45);
+
+  /* Borders */
+  --ag-border-color: var(--acme-line);
+  --ag-secondary-border-color: #eceef2;
+  --ag-row-border-color: #e8ebf0;
+  --ag-menu-border-color: #c5ccd8;
+  --ag-chip-border-color: var(--acme-teal);
+  --ag-input-border-color: #b8c0cc;
+  --ag-input-disabled-background-color: #eef1f5;
+  --ag-input-focus-border-color: var(--acme-teal);
+}
+
+.orders-grid {
+  height: calc(100vh - 120px);
+  min-height: 480px;
+}
+
+.ag-theme-alpine .ag-header-cell-label {
+  font-weight: 600;
+}
+
+/* Alpine also uses the header text colour here, which is white on our dark header. */
+.ag-theme-alpine .ag-status-bar,
+.ag-theme-alpine .ag-filter-toolpanel-header,
+.ag-theme-alpine .ag-filter-toolpanel-search,
+.ag-theme-alpine .ag-panel-title-bar-title,
+.ag-theme-alpine .ag-multi-filter-group-title-bar {
+  color: var(--ag-secondary-foreground-color);
+}
+
+.ag-theme-alpine .order-status--pending {
+  color: #9a6b00;
+}
+
+.ag-theme-alpine .order-status--cancelled {
+  color: #a3aab8;
+  text-decoration: line-through;
+}
