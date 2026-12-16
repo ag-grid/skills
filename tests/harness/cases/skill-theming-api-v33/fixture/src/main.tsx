@@ -1,9 +1,16 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { Grid } from "./Grid";
+import { OrdersGrid } from "./OrdersGrid";
+import "./app.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Grid />
+    <header className="app-header">
+      <h1>Orders</h1>
+      <p>Acme Logistics · Fulfilment</p>
+    </header>
+    <main className="app-main">
+      <OrdersGrid />
+    </main>
   </StrictMode>,
 );

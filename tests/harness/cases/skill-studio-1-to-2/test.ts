@@ -3,10 +3,10 @@ import type { TestDefinition } from "../../types.ts";
 const def: TestDefinition = {
   name: "skill-studio-1-to-2",
   skill: "skills/ag-update",
-  // The skill produces a plan and stops, telling the user to apply it in a fresh session. The
-  // apply step therefore has to come from the simulated user after the plan is reported (see the
-  // last answer-map entry) — asking for it in the prompt does not work, because the agent follows
-  // the skill's "start a new agent session" instruction over the prompt.
+  // The skill produces a plan and stops, asking the user whether to apply it now. The apply step
+  // therefore has to come from the simulated user after the plan is reported (see the last
+  // answer-map entry). Asking for it in the prompt did not work when the skill told the user to
+  // apply the plan in a new agent session: the agent followed that over the prompt.
   prompt:
     "Use the ag-update skill to upgrade AG Studio in this project to the latest version.",
   answers: [

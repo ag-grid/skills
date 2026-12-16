@@ -36,8 +36,10 @@ export type FailureKind =
 
 export interface TestDefinition {
   name: string;
-  /** Skill to install for this run, as a repo-root-relative path (e.g. "skills/ag-update").
-   *  Omit to embed the skill in the case's own folder: tests/harness/cases/<name>/SKILL.md. */
+  /** The skill this case tests, as a repo-root-relative path (e.g. "skills/ag-update"). Every
+   *  skill in the repo's skills/ folder is installed, not only this one; setting it also turns
+   *  fragile mode on by default. Omit to embed the skill in the case's own folder:
+   *  tests/harness/cases/<name>/SKILL.md. */
   skill?: string;
   /** Initial human message sent to the agent. */
   prompt: string;
